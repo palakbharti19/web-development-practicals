@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+        .card {
+            background: #fff;
+            padding: 1.5rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 420px;
+        }
+        h1 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 0.75rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        input {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.25rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            margin-top: 1.25rem;
+            padding: 0.7rem;
+            background-color: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        #error {
+            color: #dc2626;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+        }
+        #result {
+            margin-top: 1.25rem;
+            padding: 1rem;
+            background-color: #f1f5f9;
+            border-radius: 6px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Student Marks Calculator</h1>
+
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" placeholder="Enter student name">
+
+        <label for="sub1">Subject 1 (0-100)</label>
+        <input type="number" id="sub1" min="0" max="100">
+
+        <label for="sub2">Subject 2 (0-100)</label>
+        <input type="number" id="sub2" min="0" max="100">
+
+        <label for="sub3">Subject 3 (0-100)</label>
+        <input type="number" id="sub3" min="0" max="100">
+
+        <label for="sub4">Subject 4 (0-100)</label>
+        <input type="number" id="sub4" min="0" max="100">
+
+        <label for="sub5">Subject 5 (0-100)</label>
+        <input type="number" id="sub5" min="0" max="100">
+
+        <button id="calcBtn">Calculate Result</button>
+
+        <p id="error"></p>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateGrade(percentage) {
+            if (percentage >= 90) return "A+";
+            if (percentage >= 80) return "A";
+            if (percentage >= 70) return "B";
+            if (percentage >= 60) return "C";
+            if (percentage >= 50) return "D";
+            return "F (Fail)";
+        }
+
+        function calculateMarks() {
+            const name = document.getElementById("studentName").value.trim();
+            const errorEl = document.getElementById("error");
+            const resultEl = document.getElementById("result");
+
+            errorEl.textContent = "";
+            resultEl.style.display = "none";
+
+            if (!name) {
+                errorEl.textContent = "Please enter the student's name.";
+                return;
+            }
+
+            const ids = ["sub1", "sub2", "sub3", "sub4", "sub5"];
+            let total = 0;
+
+            for (const id of ids) {
+                const rawValue = document.getElementById(id).value;
+                const mark = Number(rawValue);
+
+                if (rawValue === "" || isNaN(mark) || mark < 0 || mark > 100) {
+                    errorEl.textContent = "Please enter valid marks between 0 and 100 for all 5 subjects.";
+                    return;
+                }
+                total += mark;
+            }
+
+            const percentage = (total / 500) * 100;
+            const grade = calculateGrade(percentage);
+
+            resultEl.style.display = "block";
+            resultEl.innerHTML = `
+                <p><strong>Student Name:</strong> ${name}</p>
+                <p><strong>Total Marks:</strong> ${total} / 500</p>
+                <p><strong>Percentage:</strong> ${percentage.toFixed(2)}%</p>
+                <p><strong>Grade:</strong> ${grade}</p>
+            `;
+        }
+
+        document.getElementById("calcBtn").addEventListener("click", calculateMarks);
+    </script>
+
+</body>
+</html>
